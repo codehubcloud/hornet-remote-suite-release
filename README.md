@@ -2,10 +2,13 @@
 
 Hornet Remote Suite 二进制安装包发布仓库，提供下载说明、版本说明和安装包。
 
-当前最新版本为 **[0.0.46](https://github.com/codehubcloud/hornet-remote-suite-release/releases/tag/v0.0.46)**。
+当前最新版本为 **[0.0.47](https://github.com/codehubcloud/hornet-remote-suite-release/releases/tag/v0.0.47)**。
 
-Windows x64 新增 **[便携版 ZIP](https://github.com/codehubcloud/hornet-remote-suite-release/releases/download/v0.0.46/Hornet-Remote-Suite-0.0.46-windows-x64-portable.zip)**（[独立 SHA-256](https://github.com/codehubcloud/hornet-remote-suite-release/releases/download/v0.0.46/Hornet-Remote-Suite-0.0.46-windows-x64-portable.zip.sha256)）。完整解压后运行根目录的 `Hornet Remote Suite Portable.exe`，配置保存在相邻 `data` 文件夹，无需安装或管理员权限。
+Windows x64 新增 **[便携版 ZIP](https://github.com/codehubcloud/hornet-remote-suite-release/releases/download/v0.0.47/Hornet-Remote-Suite-0.0.47-windows-x64-portable.zip)**（[独立 SHA-256](https://github.com/codehubcloud/hornet-remote-suite-release/releases/download/v0.0.47/Hornet-Remote-Suite-0.0.47-windows-x64-portable.zip.sha256)）。完整解压后运行根目录的 `Hornet Remote Suite Portable.exe`，配置保存在相邻 `data` 文件夹，无需安装或管理员权限。
 
+- **覆盖传输准备优化**：确认覆盖后先创建可暂停、取消的任务，再校验旧目标；优先在服务器计算 SHA-256，减少旧文件回读，保留内容变化检查、续传和原子替换。目录比较同样优先使用服务端校验。
+- **Windows 剪贴板历史**：终端支持 Windows+V 选择文本后的原生粘贴及输入事件，多行内容继续先编辑确认，并保留取消和括号粘贴。
+- **通用文本编辑器**：Windows 文件“打开方式”为任意扩展名及无扩展名文件提供记事本；检测到本机安装 Notepad++ 时一并列出，保留原有系统关联应用。
 - **主进程网络错误修复**：更新请求先校验响应状态，网络失败可正常重试；本地资源直接读取，缺失时返回明确状态，避免异常 Response 状态触发主进程错误弹窗。
 - **Windows 安装范围与目录**：可选择“仅为当前用户安装”或“为所有用户安装”；后者按需通过标准 UAC 请求管理员权限。选择父目录后自动补全软件子目录，已有同名目录不重复追加；保留升级、占用确认、取消保护和延后安装。
 - **SFTP 下载优化**：大文件采用有上限的并行预读，目录扫描、比较和任务提交并行处理；保留 SHA-256 校验、断点续传和独立取消。
@@ -80,7 +83,7 @@ AppImage 下载后需赋予执行权限：`chmod +x <安装包路径>`。DEB 适
 
 将 ZIP 完整解压至当前用户可写的目录，运行根目录 `Hornet Remote Suite Portable.exe`，不要直接运行 `app` 内的 EXE。连接、设置及缓存默认位于 `data`；关闭应用后可整体移动目录。便携版不创建安装注册项或快捷方式，不主动提权。
 
-程序文件与正式 0.0.46 Windows 版一致。已保存密码受 Windows 账户保护，换电脑或账户后可能需要重新输入。便携版升级请下载新的便携 ZIP，关闭程序后保留原 `data`；程序内更新入口仍提供标准安装包。显式设置 `HORNET_USER_DATA` 时使用指定的数据目录。
+程序文件与正式 0.0.47 Windows 版一致。已保存密码受 Windows 账户保护，换电脑或账户后可能需要重新输入。便携版升级请下载新的便携 ZIP，关闭程序后保留原 `data`；程序内更新入口仍提供标准安装包。显式设置 `HORNET_USER_DATA` 时使用指定的数据目录。
 
 ## Ubuntu 安装与 AppImage 启动
 
@@ -88,10 +91,10 @@ Ubuntu 可安装发布页提供的 DEB，或使用 AppImage。x86_64 对应 `lin
 
 ### 使用 DEB
 
-从 [v0.0.46 发布页](https://github.com/codehubcloud/hornet-remote-suite-release/releases/tag/v0.0.46) 下载对应架构的 DEB。在下载目录执行（以下为 x86_64）：
+从 [v0.0.47 发布页](https://github.com/codehubcloud/hornet-remote-suite-release/releases/tag/v0.0.47) 下载对应架构的 DEB。在下载目录执行（以下为 x86_64）：
 
 ```bash
-sudo apt install ./Hornet-Remote-Suite-0.0.46-linux-amd64.deb
+sudo apt install ./Hornet-Remote-Suite-0.0.47-linux-amd64.deb
 ```
 
 安装后从应用菜单启动。DEB 不通过 AppImage 挂载，因此不需要 FUSE。
@@ -124,8 +127,8 @@ sudo apt update
 安装兼容库即可，保留现有 `fuse3`；不要用安装 `fuse` 包或移除 `fuse3` 的方式处理。然后以普通用户运行：
 
 ```bash
-chmod +x ./Hornet-Remote-Suite-0.0.46-linux-x86_64.AppImage
-./Hornet-Remote-Suite-0.0.46-linux-x86_64.AppImage
+chmod +x ./Hornet-Remote-Suite-0.0.47-linux-x86_64.AppImage
+./Hornet-Remote-Suite-0.0.47-linux-x86_64.AppImage
 ```
 
 ### 无需安装 FUSE 的启动方式
@@ -133,7 +136,7 @@ chmod +x ./Hornet-Remote-Suite-0.0.46-linux-x86_64.AppImage
 可以提取应用后运行，不需要 sudo。在下载目录执行（生成 `squashfs-root` 目录，应使用没有同名目录的位置）：
 
 ```bash
-./Hornet-Remote-Suite-0.0.46-linux-x86_64.AppImage --appimage-extract
+./Hornet-Remote-Suite-0.0.47-linux-x86_64.AppImage --appimage-extract
 ./squashfs-root/AppRun
 ```
 
