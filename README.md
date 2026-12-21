@@ -2,10 +2,14 @@
 
 Hornet Remote Suite 二进制安装包发布仓库，提供下载说明、版本说明和安装包。
 
-当前最新版本为 **[0.0.47](https://github.com/codehubcloud/hornet-remote-suite-release/releases/tag/v0.0.47)**。
+当前最新版本为 **[0.0.48](https://github.com/codehubcloud/hornet-remote-suite-release/releases/tag/v0.0.48)**。
 
-Windows x64 新增 **[便携版 ZIP](https://github.com/codehubcloud/hornet-remote-suite-release/releases/download/v0.0.47/Hornet-Remote-Suite-0.0.47-windows-x64-portable.zip)**（[独立 SHA-256](https://github.com/codehubcloud/hornet-remote-suite-release/releases/download/v0.0.47/Hornet-Remote-Suite-0.0.47-windows-x64-portable.zip.sha256)）。完整解压后运行根目录的 `Hornet Remote Suite Portable.exe`，配置保存在相邻 `data` 文件夹，无需安装或管理员权限。
+Windows x64 提供 **[便携版 ZIP](https://github.com/codehubcloud/hornet-remote-suite-release/releases/download/v0.0.48/Hornet-Remote-Suite-0.0.48-windows-x64-portable.zip)**（[独立 SHA-256](https://github.com/codehubcloud/hornet-remote-suite-release/releases/download/v0.0.48/Hornet-Remote-Suite-0.0.48-windows-x64-portable.zip.sha256)）。完整解压后运行根目录的 `Hornet Remote Suite Portable.exe`，配置保存在相邻 `data` 文件夹，无需安装或管理员权限。
 
+- **跨服务器复制粘贴**：右键复制文件，可粘贴到本地、远端或另一台服务器。SFTP 服务器之间还可复制目录，传输前可预览。
+- **远程编辑**：双击 SFTP 或 S3 上的 UTF-8 文本（最大 4 MiB）即可在内存中编辑，按 Ctrl+S 或 Cmd+S 写回原路径。检测到远端内容变化时保留草稿。
+- **新建连接**：名称默认随主机 IP 或域名填写，也可单独修改。
+- **跟随终端**：默认关闭，减少目录刷新。勾选后文件栏随终端目录切换。
 - **覆盖传输准备优化**：确认覆盖后先创建可暂停、取消的任务，再校验旧目标；优先在服务器计算 SHA-256，减少旧文件回读，保留内容变化检查、续传和原子替换。目录比较同样优先使用服务端校验。
 - **Windows 剪贴板历史**：终端支持 Windows+V 选择文本后的原生粘贴及输入事件，多行内容继续先编辑确认，并保留取消和括号粘贴。
 - **通用文本编辑器**：Windows 文件“打开方式”为任意扩展名及无扩展名文件提供记事本；检测到本机安装 Notepad++ 时一并列出，保留原有系统关联应用。
@@ -14,7 +18,7 @@ Windows x64 新增 **[便携版 ZIP](https://github.com/codehubcloud/hornet-remo
 - **SFTP 下载优化**：大文件采用有上限的并行预读，目录扫描、比较和任务提交并行处理；保留 SHA-256 校验、断点续传和独立取消。
 - **耗时单位与计时修复**：消耗时间显示天、小时、分、秒，完成后停止累计；保留速度、预计剩余时间及系统本地开始／结束日期。
 - **统一文件右键菜单**：Windows、macOS、Linux 的文件页和终端侧栏均显示应用内菜单，右键或 Shift+F10 不会自动下载文件或跳转文件管理器。
-- **系统关联应用**：本地及远端普通文件的“打开方式”子菜单列出该文件类型的系统关联应用。远端文件先下载并校验，再交给选中的应用；编辑后可点击“上传编辑内容”，确认冲突策略后回传。
+- **系统关联应用**：本地及远端普通文件的“打开方式”子菜单列出该文件类型的系统关联应用。选择本地应用时需要临时工作文件。保存后可确认回写远端；二进制、非 UTF-8 或超出大小限制的文件使用传输任务回传。
 - **文件夹上传与下载**：SFTP 递归传输保留子目录和空目录，执行前显示预览及同名文件策略。终端侧栏可下载目录；文件页首次下载目录时可选择本地目标。
 - **传输表格调整**：拖动标题右边界调整列宽，支持方向键微调、Esc 取消，并记忆宽度。开始、结束时间统一为系统本地日期时分秒，保留“消耗时间”、速度和预计剩余时间。
 
@@ -40,8 +44,8 @@ Windows x64 新增 **[便携版 ZIP](https://github.com/codehubcloud/hornet-remo
 - **混合网格分割**：远程终端、本地终端及文件页签统一排列，5、6 个使用 2 行 3 列，7～9 个使用 3 行 3 列。新增或关闭页签自动适配；拖动页签到空格可移动，拖至已有格子可交换位置。
 - **网格宽高调整**：拖动行列边界改变格子大小，保留终端连接和页面实例，兼容水平、垂直分割及取消分屏。
 
-- **本地终端文件跟随**：Windows、Linux 和 macOS 默认显示左侧本地文件栏，并跟随终端的起始目录及目录切换；支持中文、空格和起始目录以外的位置。可关闭跟随后手动浏览，重新开启时定位当前终端目录。保留选择目录、隐藏/恢复与调整宽度。
-- **文件操作**：本地文件右键支持上传、复制、粘贴、重命名、删除、新建目录和刷新；远端文件支持下载、编辑、重命名、权限和删除，按协议及文件种类启用。鼠标右键、“⋯”与 Shift+F10 使用共同的应用内菜单。
+- **本地终端文件跟随**：Windows、Linux 和 macOS 默认显示左侧本地文件栏，启用跟随后会同步终端的起始目录及目录切换；支持中文、空格和起始目录以外的位置。可关闭跟随后手动浏览，重新开启时定位当前终端目录。保留选择目录、隐藏/恢复与调整宽度。
+- **文件操作**：本地文件右键支持上传、复制、粘贴、重命名、删除、新建目录和刷新；远端文件支持下载、编辑、复制、粘贴、重命名、权限和删除，按协议及文件种类启用。鼠标右键、“⋯”与 Shift+F10 使用共同的应用内菜单。
 
 - **Linux 保存密码**：普通用户运行 AppImage 时，若系统密钥环不可用，可在首次保存时设置应用主密码，加密连接密码、身份验证凭据与私钥，无需 root 或 sudo。
 - **启动后解锁一次**：首次使用已保存凭据时输入主密码，同次运行可继续使用，也可手动锁定；取消或输入错误主密码不会覆盖已有数据。请牢记主密码，遗忘后无法恢复凭据。
@@ -83,7 +87,7 @@ AppImage 下载后需赋予执行权限：`chmod +x <安装包路径>`。DEB 适
 
 将 ZIP 完整解压至当前用户可写的目录，运行根目录 `Hornet Remote Suite Portable.exe`，不要直接运行 `app` 内的 EXE。连接、设置及缓存默认位于 `data`；关闭应用后可整体移动目录。便携版不创建安装注册项或快捷方式，不主动提权。
 
-程序文件与正式 0.0.47 Windows 版一致。已保存密码受 Windows 账户保护，换电脑或账户后可能需要重新输入。便携版升级请下载新的便携 ZIP，关闭程序后保留原 `data`；程序内更新入口仍提供标准安装包。显式设置 `HORNET_USER_DATA` 时使用指定的数据目录。
+程序文件与正式 0.0.48 Windows 版一致。已保存密码受 Windows 账户保护，换电脑或账户后可能需要重新输入。便携版升级请下载新的便携 ZIP，关闭程序后保留原 `data`；程序内更新入口仍提供标准安装包。显式设置 `HORNET_USER_DATA` 时使用指定的数据目录。
 
 ## Ubuntu 安装与 AppImage 启动
 
@@ -91,10 +95,10 @@ Ubuntu 可安装发布页提供的 DEB，或使用 AppImage。x86_64 对应 `lin
 
 ### 使用 DEB
 
-从 [v0.0.47 发布页](https://github.com/codehubcloud/hornet-remote-suite-release/releases/tag/v0.0.47) 下载对应架构的 DEB。在下载目录执行（以下为 x86_64）：
+从 [v0.0.48 发布页](https://github.com/codehubcloud/hornet-remote-suite-release/releases/tag/v0.0.48) 下载对应架构的 DEB。在下载目录执行（以下为 x86_64）：
 
 ```bash
-sudo apt install ./Hornet-Remote-Suite-0.0.47-linux-amd64.deb
+sudo apt install ./Hornet-Remote-Suite-0.0.48-linux-amd64.deb
 ```
 
 安装后从应用菜单启动。DEB 不通过 AppImage 挂载，因此不需要 FUSE。
@@ -127,8 +131,8 @@ sudo apt update
 安装兼容库即可，保留现有 `fuse3`；不要用安装 `fuse` 包或移除 `fuse3` 的方式处理。然后以普通用户运行：
 
 ```bash
-chmod +x ./Hornet-Remote-Suite-0.0.47-linux-x86_64.AppImage
-./Hornet-Remote-Suite-0.0.47-linux-x86_64.AppImage
+chmod +x ./Hornet-Remote-Suite-0.0.48-linux-x86_64.AppImage
+./Hornet-Remote-Suite-0.0.48-linux-x86_64.AppImage
 ```
 
 ### 无需安装 FUSE 的启动方式
@@ -136,7 +140,7 @@ chmod +x ./Hornet-Remote-Suite-0.0.47-linux-x86_64.AppImage
 可以提取应用后运行，不需要 sudo。在下载目录执行（生成 `squashfs-root` 目录，应使用没有同名目录的位置）：
 
 ```bash
-./Hornet-Remote-Suite-0.0.47-linux-x86_64.AppImage --appimage-extract
+./Hornet-Remote-Suite-0.0.48-linux-x86_64.AppImage --appimage-extract
 ./squashfs-root/AppRun
 ```
 
